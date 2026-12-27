@@ -128,7 +128,7 @@ function CategorySlider({ category, categoryIndex }: { category: ProductCategory
       <div ref={sliderRef} className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-5 px-1 [scrollbar-width:thin]">
         {category.products.map((product, index) => (
           <article key={product} className="snap-start shrink-0 w-[72%] sm:w-[42%] lg:w-[29%] xl:w-[23%]">
-            <Link href={`/products/${productSlug(product)}`} className="block h-full hover:no-underline group">
+            <Link href={`/product/${productSlug(product)}`} className="block h-full hover:no-underline group">
               <div className={`sticker h-full min-h-52 p-5 md:p-6 bg-white flex flex-col justify-between transition-transform duration-200 group-hover:-translate-y-1 ${(index + categoryIndex) % 2 ? "rotate-1" : "-rotate-1"}`}>
                 <div className="flex items-start justify-between gap-3">
                   <span className={`h-14 w-14 rounded-2xl border-2 border-ink/10 grid place-items-center text-3xl ${category.tone}`}>{accents[(index + categoryIndex * 2) % accents.length]}</span>
