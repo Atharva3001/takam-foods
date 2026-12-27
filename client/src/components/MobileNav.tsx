@@ -30,6 +30,13 @@ export function MobileNav() {
       {isOpen && (
         <div className="absolute top-full left-0 right-0 bg-cream border-b-[3px] border-ink shadow-lg z-40">
           <nav className="container py-4 space-y-3 flex flex-col">
+            <Link
+              href="/what-we-have"
+              onClick={closeMenu}
+              className="font-display font-bold text-lg hover:underline decoration-[3px] decoration-peach underline-offset-4"
+            >
+              What We Have
+            </Link>
             <a
               href="/#story"
               onClick={closeMenu}
