@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { useRef } from "react";
 import { MobileNav } from "@/components/MobileNav";
 
-type ProductCategory = {
+export type ProductCategory = {
   id: string;
   title: string;
   subtitle: string;
@@ -11,7 +11,11 @@ type ProductCategory = {
   products: string[];
 };
 
-const categories: ProductCategory[] = [
+export function productSlug(name: string) {
+  return name.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || encodeURIComponent(name);
+}
+
+export const categories: ProductCategory[] = [
   {
     id: "faral",
     title: "फराळ प्रकार",
@@ -92,19 +96,21 @@ function CategorySlider({ category, categoryIndex }: { category: ProductCategory
       <div ref={sliderRef} className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-5 px-1 [scrollbar-width:thin]">
         {category.products.map((product, index) => (
           <article key={product} className="snap-start shrink-0 w-[72%] sm:w-[42%] lg:w-[29%] xl:w-[23%]">
-            <div className={`sticker h-full min-h-52 p-5 md:p-6 bg-white flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 ${(index + categoryIndex) % 2 ? "rotate-1" : "-rotate-1"}`}>
-              <div className="flex items-start justify-between gap-3">
-                <span className={`h-14 w-14 rounded-2xl border-2 border-ink/10 grid place-items-center text-3xl ${category.tone}`}>{accents[(index + categoryIndex * 2) % accents.length]}</span>
-                <span className="font-display text-xs font-bold text-muted-foreground">0{index + 1}</span>
-              </div>
-              <div className="pt-7">
-                <h3 className="font-display font-extrabold text-xl md:text-2xl leading-snug text-ink">{product}</h3>
-                <div className="mt-4 flex items-center justify-between border-t-2 border-dashed border-ink/15 pt-3">
-                  <span className="text-xs font-bold text-muted-foreground">घरगुती • ताजे</span>
-                  <span className="text-xs font-extrabold bg-mascot px-2.5 py-1 rounded-full">टाकम</span>
+            <Link href={`/products/${productSlug(product)}`} className="block h-full hover:no-underline group">
+              <div className={`sticker h-full min-h-52 p-5 md:p-6 bg-white flex flex-col justify-between transition-transform duration-200 group-hover:-translate-y-1 ${(index + categoryIndex) % 2 ? "rotate-1" : "-rotate-1"}`}>
+                <div className="flex items-start justify-between gap-3">
+                  <span className={`h-14 w-14 rounded-2xl border-2 border-ink/10 grid place-items-center text-3xl ${category.tone}`}>{accents[(index + categoryIndex * 2) % accents.length]}</span>
+                  <span className="font-display text-xs font-bold text-muted-foreground">0{index + 1}</span>
+                </div>
+                <div className="pt-7">
+                  <h3 className="font-display font-extrabold text-xl md:text-2xl leading-snug text-ink">{product}</h3>
+                  <div className="mt-4 flex items-center justify-between border-t-2 border-dashed border-ink/15 pt-3">
+                    <span className="text-xs font-bold text-muted-foreground">घरगुती • टाकम स्पेशल</span>
+                    <span className="text-xs font-extrabold bg-mascot px-2.5 py-1 rounded-full">View details ↗</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Link>
           </article>
         ))}
       </div>
