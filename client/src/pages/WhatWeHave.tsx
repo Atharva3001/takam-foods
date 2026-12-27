@@ -11,8 +11,40 @@ export type ProductCategory = {
   products: string[];
 };
 
+const PRODUCT_SLUGS: Record<string, string> = {
+  "सुरळीवडी": "surali-vadi",
+  "करंजी - ओला नारळ": "karanji-ol-naral",
+  "करंजी - सुका खोबरा": "karanji-suka-khobara",
+  "चकली": "chakli",
+  "चिवडा - पातळ पोहे": "poha-chivda",
+  "गुलाबजामुन": "gulab-jamun",
+  "अनारसे": "anarase",
+  "अनारसे पीठ": "anarase-peeth",
+  "शंकरपाळे - खारे": "shankarpale-khare",
+  "शंकरपाळे - गोड": "shankarpale-god",
+  "नाचणी लाडू": "nachni-ladoo",
+  "पौष्टिक लाडू": "poshtik-ladoo",
+  "डिंक लाडू": "dink-ladoo",
+  "ड्रायफ्रूट लाडू": "dryfruit-ladoo",
+  "मेथ्या लाडू": "methi-ladoo",
+  "मूग लाडू": "moong-ladoo",
+  "बेसन लाडू": "besan-ladoo",
+  "रवा लाडू": "rava-ladoo",
+  "अळीव लाडू": "aaliv-ladoo",
+  "चॉकलेट ड्राय फ्रूटलाडू": "chocolate-dryfruit-ladoo",
+  "उकडीचे मोदक": "ukadiche-modak",
+  "डिंक मोदक": "dink-modak",
+  "नाचणी मोदक": "nachni-modak",
+  "ड्रायफ्रूट मोदक": "dryfruit-modak",
+  "बीट मोदक": "beet-modak",
+  "पौष्टिक मोदक": "poshtik-modak",
+  "तीळकुंद मोदक": "tilkund-modak",
+  "गुलकंद मोदक": "gulkand-modak",
+  "खवा मोदक": "khava-modak",
+};
+
 export function productSlug(name: string) {
-  return name.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || encodeURIComponent(name);
+  return PRODUCT_SLUGS[name] ?? name.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 export const categories: ProductCategory[] = [
