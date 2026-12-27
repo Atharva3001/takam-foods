@@ -2,6 +2,8 @@ import { Link, useParams } from "wouter";
 import { ArrowLeft, ArrowUpRight, ChefHat, MessageCircle, Sparkles } from "lucide-react";
 import { MobileNav } from "@/components/MobileNav";
 import { categories, productSlug } from "./WhatWeHave";
+import { getProduct } from "@/lib/products";
+import ProductPage from "./ProductPage";
 
 const PHONE = "9371055473";
 const PRODUCT_IMAGES: Record<string, string> = {
@@ -20,6 +22,7 @@ const PRODUCT_IMAGES: Record<string, string> = {
 
 export default function ProductDetail() {
   const { slug = "" } = useParams<{ slug: string }>();
+  if (getProduct(slug)) return <ProductPage />;
   const product = categories.flatMap((category) => category.products.map((name) => ({ name, category }))).find((item) => productSlug(item.name) === slug);
   if (!product) {
     return <main className="min-h-screen bg-cream grid place-items-center px-5"><div className="sticker bg-white p-8 text-center max-w-md"><h1 className="font-display text-3xl font-extrabold">हा पदार्थ सापडला नाही!</h1><p className="mt-2 font-semibold">कृपया आमच्या पदार्थांच्या यादीतून निवडा.</p><Link href="/what-we-have" className="sticker-btn inline-flex bg-mascot px-5 py-2 mt-5">सर्व पदार्थ पाहा</Link></div></main>;
@@ -40,7 +43,7 @@ export default function ProductDetail() {
             <Link href="/what-we-have" className="sticker-btn inline-flex items-center justify-center gap-2 bg-mint px-5 py-3 font-display font-bold"><ChefHat className="h-4 w-4" /> आणखी पदार्थ पाहा</Link>
             <p className="text-center text-sm font-bold text-muted-foreground">WhatsApp: {PHONE}</p>
           </div></div></section>
-        <section className="bg-peach/30 py-12"><div className="container"><h2 className="font-display text-2xl font-extrabold text-center mb-6">आणखी टाकम favourites 👇</h2><div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">{categories.flatMap((category) => category.products.map((name) => ({name,category}))).filter((item) => item.name !== product.name).slice(0,8).map((item) => <Link key={item.name} href={`/products/${productSlug(item.name)}`} className="sticker bg-white p-3 hover:no-underline"><div className={`aspect-video grid place-items-center text-5xl ${item.category.tone}`}>{item.category.id === "modak" ? "🥟" : item.category.id === "ladoo" ? "🍡" : "🍘"}</div><p className="mt-2 font-display font-extrabold leading-tight">{item.name}</p></Link>)}</div></div></section>
+        <section className="bg-peach/30 py-12"><div className="container"><h2 className="font-display text-2xl font-extrabold text-center mb-6">आणखी टाकम favourites 👇</h2><div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">{categories.flatMap((category) => category.products.map((name) => ({name,category}))).filter((item) => item.name !== product.name).slice(0,8).map((item) => <Link key={item.name} href={`/product/${productSlug(item.name)}`} className="sticker bg-white p-3 hover:no-underline"><div className={`aspect-video grid place-items-center text-5xl ${item.category.tone}`}>{item.category.id === "modak" ? "🥟" : item.category.id === "ladoo" ? "🍡" : "🍘"}</div><p className="mt-2 font-display font-extrabold leading-tight">{item.name}</p></Link>)}</div></div></section>
       </main>
       <footer className="border-t-[3px] border-ink bg-ink text-cream"><div className="container py-8 flex items-center justify-between"><p className="font-display font-extrabold text-2xl">टाकम</p><p className="text-sm font-semibold opacity-80">घरगुती • चविष्ट • मस्त</p></div></footer>
     </div>
