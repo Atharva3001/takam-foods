@@ -64,7 +64,6 @@ export default function Home() {
           </a>
           <nav className="hidden md:flex items-center gap-6 font-display font-bold">
             <a href="#story" className="hover:underline decoration-[3px] decoration-mint underline-offset-4">आमची गोष्ट</a>
-            <Link href="/navratri-special" className="hover:underline decoration-[3px] decoration-peach underline-offset-4">Navratri Special 🌼</Link>
           </nav>
           <MobileNav />
         </div>
@@ -138,7 +137,7 @@ export default function Home() {
           className="bg-mascot -rotate-1 scale-x-105 relative z-10"
         />
         {/* ---------- Navratri Specials collection ---------- */}
-        <section id="navratri" className="py-16 md:py-24 bg-mint/25 relative overflow-hidden">
+        <section hidden id="navratri" className="py-16 md:py-24 bg-mint/25 relative overflow-hidden">
           <div className="absolute top-9 left-[6%] sticker -rotate-6 bg-mascot px-3 py-1 font-display font-bold text-sm hidden lg:block">नवरात्री स्पेशल 🌼</div>
           <div className="absolute top-14 right-[7%] sticker rotate-6 bg-peach px-3 py-1 font-display font-bold text-sm hidden lg:block">उपवासाची चविष्ट मेजवानी ✨</div>
           <div className="container">
@@ -174,7 +173,7 @@ export default function Home() {
           </div>
         </section>
         {/* ---------- Marquee divider ---------- */}
-        <Marquee items={["उपवासाची चव", "घरगुती", "चविष्ट", "नवरात्री स्पेशल", "टाकम", "प्रेमाने तयार"]} className="bg-mint rotate-1 scale-x-105 relative z-10" />
+        {/* Seasonal Navratri marquee hidden with its page. */}
         {/* ---------- Story ---------- */}
         <section id="story" className="py-16 md:py-24 bg-peach/40 relative">
           <div className="absolute top-8 right-[8%] sticker rotate-6 bg-mascot px-3 py-1 font-display font-bold text-sm hidden lg:block">
