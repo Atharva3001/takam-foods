@@ -63,6 +63,7 @@ export default function Home() {
             </span>
           </a>
           <nav className="hidden md:flex items-center gap-6 font-display font-bold">
+            <Link href="/what-we-have" className="hover:underline decoration-[3px] decoration-peach underline-offset-4">What We Have</Link>
             <a href="#story" className="hover:underline decoration-[3px] decoration-mint underline-offset-4">आमची गोष्ट</a>
           </nav>
           <MobileNav />
