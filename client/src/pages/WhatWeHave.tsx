@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { useRef } from "react";
 import { MobileNav } from "@/components/MobileNav";
 
 type ProductCategory = {
@@ -66,6 +67,51 @@ const categories: ProductCategory[] = [
   },
 ];
 
+function CategorySlider({ category, categoryIndex }: { category: ProductCategory; categoryIndex: number }) {
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const accents = ["🥣", "🍯", "🌾", "🥥", "✨", "🍃", "🧡", "🍬"];
+  const scroll = (direction: "left" | "right") => {
+    if (!sliderRef.current) return;
+    sliderRef.current.scrollBy({ left: direction === "right" ? sliderRef.current.clientWidth * 0.78 : -sliderRef.current.clientWidth * 0.78, behavior: "smooth" });
+  };
+
+  return (
+    <section id={category.id} className="scroll-mt-28">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <div className={`inline-block sticker ${category.tone} px-3 py-1 font-display font-bold text-xs -rotate-2 mb-3`}>{category.subtitle}</div>
+          <h2 className="font-display font-extrabold text-ink leading-none" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>{category.title}</h2>
+          <p className="font-semibold text-muted-foreground mt-2">घरच्या चवीचे, प्रेमाने तयार केलेले पदार्थ</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="font-display font-bold text-sm border-2 border-ink bg-white rounded-full px-3 py-1">{category.products.length} पदार्थ</span>
+          <button type="button" onClick={() => scroll("left")} aria-label={`${category.title} मागे`} className="h-10 w-10 rounded-full border-[2px] border-ink bg-white shadow-[3px_3px_0_var(--ink)] grid place-items-center hover:-translate-y-0.5 transition-transform"><ArrowLeft className="h-4 w-4" /></button>
+          <button type="button" onClick={() => scroll("right")} aria-label={`${category.title} पुढे`} className="h-10 w-10 rounded-full border-[2px] border-ink bg-mascot shadow-[3px_3px_0_var(--ink)] grid place-items-center hover:-translate-y-0.5 transition-transform"><ArrowRight className="h-4 w-4" /></button>
+        </div>
+      </div>
+      <div ref={sliderRef} className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-5 px-1 [scrollbar-width:thin]">
+        {category.products.map((product, index) => (
+          <article key={product} className="snap-start shrink-0 w-[72%] sm:w-[42%] lg:w-[29%] xl:w-[23%]">
+            <div className={`sticker h-full min-h-52 p-5 md:p-6 bg-white flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 ${(index + categoryIndex) % 2 ? "rotate-1" : "-rotate-1"}`}>
+              <div className="flex items-start justify-between gap-3">
+                <span className={`h-14 w-14 rounded-2xl border-2 border-ink/10 grid place-items-center text-3xl ${category.tone}`}>{accents[(index + categoryIndex * 2) % accents.length]}</span>
+                <span className="font-display text-xs font-bold text-muted-foreground">0{index + 1}</span>
+              </div>
+              <div className="pt-7">
+                <h3 className="font-display font-extrabold text-xl md:text-2xl leading-snug text-ink">{product}</h3>
+                <div className="mt-4 flex items-center justify-between border-t-2 border-dashed border-ink/15 pt-3">
+                  <span className="text-xs font-bold text-muted-foreground">घरगुती • ताजे</span>
+                  <span className="text-xs font-extrabold bg-mascot px-2.5 py-1 rounded-full">टाकम</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function WhatWeHave() {
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden bg-cream">
@@ -113,22 +159,7 @@ export default function WhatWeHave() {
 
         <section className="container py-12 md:py-16 space-y-14 md:space-y-20">
           {categories.map((category, categoryIndex) => (
-            <section key={category.id} id={category.id} className="scroll-mt-28">
-              <div className="flex flex-wrap items-end justify-between gap-4 mb-6 md:mb-8">
-                <div>
-                  <div className={`inline-block sticker ${category.tone} px-3 py-1 font-display font-bold text-xs -rotate-2 mb-3`}>{category.subtitle}</div>
-                  <h2 className="font-display font-extrabold text-ink leading-none" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>{category.title}</h2>
-                </div>
-                <span className="font-display font-bold text-sm border-2 border-ink bg-white rounded-full px-3 py-1">{category.products.length} पदार्थ</span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-5">
-                {category.products.map((product, index) => (
-                  <div key={product} className={`sticker bg-white p-4 md:p-5 min-h-24 flex items-center justify-center text-center ${(index + categoryIndex) % 3 === 0 ? "-rotate-1" : (index + categoryIndex) % 3 === 1 ? "rotate-1" : ""}`}>
-                    <h3 className="font-display font-extrabold text-base md:text-lg leading-snug text-ink">{product}</h3>
-                  </div>
-                ))}
-              </div>
-            </section>
+            <CategorySlider key={category.id} category={category} categoryIndex={categoryIndex} />
           ))}
         </section>
 
