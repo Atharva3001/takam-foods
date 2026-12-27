@@ -6,6 +6,7 @@ import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import WhatWeHave from "./pages/WhatWeHave";
 import OrderDashboard from "./pages/OrderDashboard";
 import ProductionTimetable from "./pages/ProductionTimetable";
 import EnquiryDashboard from "./pages/EnquiryDashboard";
@@ -21,6 +22,7 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/what-we-have"} component={WhatWeHave} />
       <Route path={"/dashboard"}>{() => <DashboardAuth><OrderDashboard /></DashboardAuth>}</Route>
       <Route path={"/dashboard/production"}>{() => <DashboardAuth><ProductionTimetable /></DashboardAuth>}</Route>
       <Route path={"/dashboard/enquiries"}>{() => <DashboardAuth><EnquiryDashboard /></DashboardAuth>}</Route>
