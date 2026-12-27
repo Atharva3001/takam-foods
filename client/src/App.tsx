@@ -1,6 +1,6 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -18,9 +18,45 @@ function ScrollToTop() {
   return null;
 }
 
+function KitchenPageTransition() {
+  const [location] = useLocation();
+  const [visible, setVisible] = useState(false);
+  const firstRender = useRef(true);
+
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    setVisible(true);
+    const timer = window.setTimeout(() => setVisible(false), 1050);
+    return () => window.clearTimeout(timer);
+  }, [location]);
+
+  if (!visible) return null;
+  return (
+    <div className="kitchen-transition" role="status" aria-live="polite">
+      <div className="kitchen-cooker" aria-hidden="true">
+        <span className="cooker-steam steam-one" />
+        <span className="cooker-steam steam-two" />
+        <span className="cooker-steam steam-three" />
+        <span className="cooker-lid" />
+        <span className="cooker-handle" />
+        <span className="cooker-body"><span>टाकम</span></span>
+        <span className="cooker-base" />
+        <span className="cooker-flame">✦</span>
+      </div>
+      <p className="kitchen-transition-copy">चविष्ट काहीतरी तयार होतंय...</p>
+      <span className="kitchen-transition-dots">● ● ●</span>
+    </div>
+  );
+}
+
 function Router() {
   return (
-    <Switch>
+    <>
+      <KitchenPageTransition />
+      <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/what-we-have"} component={WhatWeHave} />
       <Route path={"/dashboard"}>{() => <DashboardAuth><OrderDashboard /></DashboardAuth>}</Route>
@@ -28,7 +64,8 @@ function Router() {
       <Route path={"/dashboard/enquiries"}>{() => <DashboardAuth><EnquiryDashboard /></DashboardAuth>}</Route>
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
-    </Switch>
+      </Switch>
+    </>
   );
 }
 
